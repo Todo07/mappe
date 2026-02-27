@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mappa</title>
+</head>
+<body>
+
+<h3>Mappa Google</h3>
+
+<button onclick="getLocation()">Mostra la mia posizione</button>
+<br><br>
+
+Latitudine: <input type="text" id="lat">
+Longitudine: <input type="text" id="lng">
+<button onclick="goToCoords()">Vai</button>
+
+<br><br>
+
+<div id="map" style="height:400px; width:600px;"></div>
+
+<script>
+let map;
+let marker;
+
+function initMap() {
+    let defaultPos = { lat: 41.9028, lng: 12.4964 }; // Roma
+
+    map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 8,
+        center: defaultPos
+    });
+
+    marker = new google.maps.Marker({
+        position: defaultPos,
+        map: map
+    });
+}
+
+function getLocation() {
+    navigator.geolocation.getCurrentPosition(function(position) {
+        let userPos = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+        };
+
+        map.setCenter(userPos);
+        map.setZoom(14);
+        marker.setPosition(userPos);
+    });
+}
+
+function goToCoords() {
+    let lat = parseFloat(document.getElementById("lat").value);
+    let lng = parseFloat(document.getElementById("lng").value);
+
+    if (!isNaN(lat) && !isNaN(lng)) {
+        let newPos = { lat: lat, lng: lng };
+        map.setCenter(newPos);
+        map.setZoom(14);
+        marker.setPosition(newPos);
+    } else {
+        alert("Inserisci coordinate valide");
+    }
+}
+</script>
+
+<!-- Inserisci API KEY -->
+<script async>
+
+</script>
+
+</body>
+</html>
